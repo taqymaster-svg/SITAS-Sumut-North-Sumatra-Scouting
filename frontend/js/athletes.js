@@ -46,27 +46,30 @@ export async function renderAthleteTable() {
       list
         .map((a, i) => {
           const bestAchv = a.achievements && a.achievements[0] ? a.achievements[0] : null;
+          const avatarHtml = a.photo
+            ? `<img src="${a.photo}" class="w-10 h-10 rounded-full object-cover" alt="${a.name}"/>`
+            : `<span class="font-bold text-primary text-sm">${initials(a.name)}</span>`;
           return `<tr class="row-stagger hover:bg-background transition-colors" style="animation-delay:${i * 0.03}s">
-        <td class="px-5 py-3">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center font-bold text-primary text-sm avatar-pulse" aria-hidden="true">${initials(a.name)}</div>
-            <div>
-              <p class="font-bold text-primary text-sm">${a.name} ${bestAchv ? medalEmoji(bestAchv.type) : ''}</p>
+        <td class="px-3 py-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0 overflow-hidden avatar-pulse" aria-hidden="true">${avatarHtml}</div>
+            <div class="min-w-0">
+              <p class="font-bold text-primary text-sm truncate">${a.name} ${bestAchv ? medalEmoji(bestAchv.type) : ''}</p>
               <p class="text-[11px] text-outline">${a.gender} · ${a.age} thn</p>
             </div>
           </div>
         </td>
-        <td class="px-5 py-3 text-sm text-outline">${a.sport}</td>
-        <td class="px-5 py-3 text-sm text-outline">${a.region}</td>
-        <td class="px-5 py-3"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${STATUS_COLOR_MAP[a.status] || 'bg-background text-outline'}">${a.status}</span></td>
-        <td class="px-5 py-3 text-center">
+        <td class="px-3 py-3 text-sm text-outline hidden sm:table-cell">${a.sport}</td>
+        <td class="px-3 py-3 text-sm text-outline hidden md:table-cell">${a.region}</td>
+        <td class="px-3 py-3 hidden lg:table-cell"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${STATUS_COLOR_MAP[a.status] || 'bg-background text-outline'}">${a.status}</span></td>
+        <td class="px-3 py-3 text-center">
           <span class="inline-block min-w-[40px] px-2.5 py-1 rounded-full font-bold text-xs ${GRADE_CLASS_MAP[a.grade]}">${a.grade}</span>
           <p class="text-[10px] text-outline mt-0.5 font-bold">${a.score} pts</p>
         </td>
-        <td class="px-5 py-3 text-right">
-          <button class="p-1.5 hover:bg-secondary/10 hover:text-secondary rounded-lg transition-all" aria-label="Lihat detail ${a.name}" title="Detail" onclick="SITAS.openDetail(${a.id})"><span class="material-symbols-outlined text-lg" aria-hidden="true">visibility</span></button>
-          <button class="p-1.5 hover:bg-background rounded-lg transition-all" aria-label="Edit data ${a.name}" title="Edit" onclick="SITAS.editAthlete(${a.id})"><span class="material-symbols-outlined text-lg" aria-hidden="true">edit</span></button>
-          <button class="p-1.5 hover:bg-error-container hover:text-error rounded-lg transition-all" aria-label="Hapus data ${a.name}" title="Hapus" onclick="SITAS.deleteAthlete(${a.id})"><span class="material-symbols-outlined text-lg" aria-hidden="true">delete</span></button>
+        <td class="px-2 py-3 text-right">
+          <button class="p-1.5 hover:bg-secondary/10 hover:text-secondary rounded-lg transition-all" aria-label="Lihat detail ${a.name}" title="Detail" onclick="openDetail(${a.id})"><span class="material-symbols-outlined text-lg" aria-hidden="true">visibility</span></button>
+          <button class="p-1.5 hover:bg-background rounded-lg transition-all" aria-label="Edit data ${a.name}" title="Edit" onclick="editAthlete(${a.id})"><span class="material-symbols-outlined text-lg" aria-hidden="true">edit</span></button>
+          <button class="p-1.5 hover:bg-error-container hover:text-error rounded-lg transition-all" aria-label="Hapus data ${a.name}" title="Hapus" onclick="deleteAthlete(${a.id})"><span class="material-symbols-outlined text-lg" aria-hidden="true">delete</span></button>
         </td>
       </tr>`;
         })

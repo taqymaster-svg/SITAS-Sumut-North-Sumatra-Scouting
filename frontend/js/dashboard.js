@@ -69,7 +69,7 @@ export async function initDashboardCharts() {
       top3El.innerHTML = top3
         .map(
           (a, i) => `
-      <div class="flex items-center gap-3 p-3 rounded-xl ${i === 0 ? 'bg-secondary/5 border border-secondary/15' : 'hover:bg-background'} transition-all cursor-pointer" onclick="SITAS.openDetail(${a.id})">
+      <div class="flex items-center gap-3 p-3 rounded-xl ${i === 0 ? 'bg-secondary/5 border border-secondary/15' : 'hover:bg-background'} transition-all cursor-pointer" onclick="openDetail(${a.id})">
         <div class="relative">
           <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center font-bold text-primary" aria-hidden="true">${initials(a.name)}</div>
           <div class="absolute -top-1 -right-1 w-6 h-6 rounded-full flex items-center justify-center text-white text-[10px] font-bold border-2 border-white" style="background:${medalColors[i]}" aria-hidden="true">${i + 1}</div>

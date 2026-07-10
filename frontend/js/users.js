@@ -41,8 +41,8 @@ export async function renderUserTable() {
         <td class="px-5 py-3"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ${ROLE_STYLE[usr.role] || 'bg-background'}">${usr.role}</span></td>
         <td class="px-5 py-3 text-center"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${STATUS_STYLE[usr.status]}">${usr.status}</span></td>
         <td class="px-5 py-3 text-right">
-          <button class="p-1.5 hover:bg-background rounded-lg transition-all" aria-label="Ubah status ${usr.name}" onclick="SITAS.cycleUserStatus(${usr.id})" title="Ubah Status"><span class="material-symbols-outlined text-lg" aria-hidden="true">sync</span></button>
-          <button class="p-1.5 hover:bg-error-container hover:text-error rounded-lg transition-all" aria-label="Hapus pengguna ${usr.name}" onclick="SITAS.deleteUser(${usr.id})" title="Hapus"><span class="material-symbols-outlined text-lg" aria-hidden="true">delete</span></button>
+          <button class="p-1.5 hover:bg-background rounded-lg transition-all" aria-label="Ubah status ${usr.name}" onclick="cycleUserStatus(${usr.id})" title="Ubah Status"><span class="material-symbols-outlined text-lg" aria-hidden="true">sync</span></button>
+          <button class="p-1.5 hover:bg-error-container hover:text-error rounded-lg transition-all" aria-label="Hapus pengguna ${usr.name}" onclick="deleteUser(${usr.id})" title="Hapus"><span class="material-symbols-outlined text-lg" aria-hidden="true">delete</span></button>
         </td>
       </tr>`
         )

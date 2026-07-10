@@ -40,7 +40,7 @@ export async function renderRecommendationPage() {
       rankingBody.innerHTML = ranked
         .map(
           (a, i) => `
-      <tr class="row-stagger hover:bg-background transition-colors cursor-pointer" style="animation-delay:${i * 0.02}s" onclick="SITAS.openDetail(${a.id})">
+      <tr class="row-stagger hover:bg-background transition-colors cursor-pointer" style="animation-delay:${i * 0.02}s" onclick="openDetail(${a.id})">
         <td class="px-5 py-3">${i < 3 ? `<div class="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-bold" style="background:${medalBg[i]}" aria-hidden="true">${i + 1}</div>` : `<span class="text-outline font-bold text-sm pl-2">${i + 1}</span>`}</td>
         <td class="px-5 py-3 font-semibold text-sm">${a.name}</td>
         <td class="px-5 py-3 text-xs text-outline">${a.sport}</td>
